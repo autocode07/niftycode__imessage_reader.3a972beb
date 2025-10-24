@@ -14,14 +14,21 @@ import sys
 from enum import Enum
 
 
-class Platform(Enum):
+def get_platform() ->str:
     """
-    An enum used to indicate the system's operating system
+    Get the current operating system.
+    :return: The operating system this program is running on
     """
-    OTHER = 0
-    LINUX = 1
-    MAC = 2
-    WINDOWS = 3
+    """TODO: Implement this function"""
+    system = platform.system().lower()
+    if system == 'linux':
+        return Platform.LINUX.name
+    elif system == 'darwin':
+        return Platform.MAC.name
+    elif system == 'windows':
+        return Platform.WINDOWS.name
+    else:
+        return Platform.OTHER.name
 
 
 def get_platform() -> str:

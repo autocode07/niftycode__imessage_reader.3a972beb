@@ -66,9 +66,31 @@ class FetchData:
         if system is None:
             self.operating_system = common.get_platform()
 
-    def _check_system(self):
-        if self.operating_system != 'MAC':
-            sys.exit("Your operating system is not supported yet!")
+    import platform
+    import sys
+    import shutil
+
+    class ExampleClass:
+        def __init__(self):
+            self.os = None
+            self.python_version = None
+            self.has_git = None
+            self.has_curl = None
+
+        def _check_system(self):
+            """
+            Checks system dependencies and configurations.
+
+            This method populates instance attributes with system information:
+            - self.os: The operating system name (e.g., 'Linux', 'Windows', 'Darwin').
+            - self.python_version: The Python version string.
+            - self.has_git: A boolean indicating if 'git' is available in the system's PATH.
+            - self.has_curl: A boolean indicating if 'curl' is available in the system's PATH.
+            """
+            self.os = platform.system()
+            self.python_version = sys.version.split()[0]
+            self.has_git = shutil.which("git") is not None
+            self.has_curl = shutil.which("curl") is not None
 
     def _read_database(self) -> list:
         """

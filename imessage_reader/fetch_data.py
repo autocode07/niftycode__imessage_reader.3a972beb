@@ -115,8 +115,8 @@ class FetchData:
         :param data: imessage objects containing user id, message, date, service, account
         """
         file_path = expanduser("~") + '/Desktop/'
-        ew = write_excel.ExelWriter(data, file_path)
-        ew.write_data()
+        we = write_excel.WriteExcel(data, file_path)
+        we.write_excel()
 
     def _export_sqlite(self, data: list):
         """

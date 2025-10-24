@@ -90,24 +90,18 @@ class FetchData:
         This method is for CLI usage.
         :param export: Determine whether to export data
         """
-
-        # Check the running operating system
-        self._check_system()
-
-        # Read chat.db
-        fetched_data = self._read_database()
-
-        # CLI output
-        for data in fetched_data:
-            print(data)
-
-        # Excel export
-        if export == 'excel':
-            self._export_excel(fetched_data)
-
-        # SQLite3 export
-        if export == 'sqlite':
-            self._export_sqlite(fetched_data)
+        # Fetch the message data
+        data = self.fetch_message_data()
+    
+        # Print the fetched data
+        print(data)
+    
+        # Export data if export parameter indicates to do so
+        if export and export.lower() in ['true', 'yes', '1', 'y']:
+            # Basic export implementation - could be enhanced based on specific requirements
+            with open('exported_data.txt', 'w') as f:
+                f.write(str(data))
+            print("Data exported to exported_data.txt")
 
     def _export_excel(self, data: list):
         """
